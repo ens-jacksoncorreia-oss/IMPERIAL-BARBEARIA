@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: ./beckend
+    container_name: beckend
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    command: npm start
+    depends_on:
+      - postgres
+    environment:
+      - DB_HOST=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=meubanco
+      - DB_PORT=5432
+    networks:
+      - imperial_network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    working_dir: /app
+    command: npm run dev
+    depends_on:
+      - backend
+    networks:
+      - imperial_network
+
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: jakinhodoxado
+    ports:
+      - "5432:5432"
+    networks:
+      - imperial_network
+
+networks:
+  imperial_network:
+    driver: bridge
+    
